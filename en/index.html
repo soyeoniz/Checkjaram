@@ -1494,6 +1494,8 @@
       b.j = jFromAr(b.ar);
       b.format = levelHit.format || b.format || '';
       b.series = levelHit.series || '';
+      /* ISBN이 정확히 맞은 항목이면 AR 기록의 제목을 쓴다(Open Library 제목이 시리즈명만인 경우 보정) */
+      if (levelHit.isbn && levelHit.isbn === isbn && levelHit.title) b.title = levelHit.title;
     }
     if (known) found = Object.assign({}, found, { title: known.title, author: known.author });
     view.pending = b;
@@ -1501,7 +1503,7 @@
     out.innerHTML = '<div class="lib-card" style="margin-top:14px">' +
       '<div style="display:flex;gap:12px">' +
       '<div class="cover" style="width:70px;height:98px" data-emoji="📘"><img alt="" data-isbn="' + isbn + '" src="' + cover + '" onerror="cvFallback(this)"></div>' +
-      '<div style="min-width:0;flex:1"><p class="lib-name" style="font-size:15px">' + esc(found.title) + '</p>' +
+      '<div style="min-width:0;flex:1"><p class="lib-name" style="font-size:15px">' + esc(b.title || found.title) + '</p>' +
       '<p class="lib-meta" style="font-size:12.5px;color:var(--muted);margin:0 0 6px">' + esc(found.author || '') + '</p>' +
       '<p class="kv">ISBN ' + isbn + (found.pages ? ' · ' + found.pages + 'p' : '') + (found.pub ? ' · ' + esc(found.pub) : '') + '</p>' +
       (known ? '<div class="badges" style="margin-top:6px">' + fmtBadge(known.format) + '<span class="bd bd-ar">AR ' + known.ar.toFixed(1) + '</span><span class="bd bd-lex">' + known.lex + '</span><span class="bd bd-j">J' + known.j + '</span></div>'
@@ -1517,7 +1519,7 @@
       '<button class="btn" data-act="recordPending">바로 독서기록</button></div>' +
       '<div class="linkrow"><a class="btn sm" href="' + ytReadAloud(b) + '" target="_blank" rel="noopener">▶ Read Aloud 찾기</a>' +
       '<a class="btn sm" href="' + ytAudio(b) + '" target="_blank" rel="noopener">🎧 오디오북 찾기</a></div>' +
-      (known ? '' : levelButtons(found.title, isbn)) +
+      (known ? '' : levelButtons(b.title || found.title, isbn)) +
       '</div>';
   }
 
