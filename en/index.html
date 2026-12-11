@@ -1010,8 +1010,6 @@
   }
   function lexLabel(lex) { return lex ? String(lex) : '—'; }
   function arLabel(ar) { return ar ? 'AR ' + Number(ar).toFixed(1) : 'AR —'; }
-  function wonderStage(no) { return parseInt(String(no || '').split('-')[0], 10) || 0; }
-  function arSortVal(ar) { return ar ? ar : Infinity; }
   function arBandId(ar) {
     if (!ar) return 'none';
     if (ar < 2) return 'a1';
